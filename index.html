@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071b2a" />
+  <title>ResQNow | Emergency Help</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="ResQNow home"><span class="brand-mark">+</span><span>ResQ<span>Now</span></span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a><a href="#emergency">Emergency</a><a href="#first-aid">First Aid</a><a href="#contacts">Contacts</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch color theme"><span>☀</span><span>☾</span></button>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> HERE WHEN IT MATTERS</p>
+        <h1>Help is closer<br />than you think.</h1>
+        <p class="lead">A calm, quick way to reach emergency services, share your location, and guide the people around you.</p>
+        <button id="sosButton" class="sos-button"><b>🚨</b><span><small>ACTIVATE</small>SOS HELP</span></button>
+        <p class="quiet-note">We’ll ask for confirmation before sharing anything.</p>
+      </div>
+      <aside class="status-card" aria-label="Emergency readiness">
+        <div class="pulse"><span>✓</span></div>
+        <p class="label">RESQNOW STATUS</p><h2>Ready to help</h2>
+        <div class="status-row"><span>Location sharing</span><b id="locationBadge">Standby</b></div>
+        <div class="status-row"><span>Emergency contacts</span><b id="contactCount">0 saved</b></div>
+        <p class="card-foot">Your details stay in this browser.</p>
+      </aside>
+    </section>
+
+    <section class="section" id="emergency">
+      <div class="section-heading"><div><p class="eyebrow">IMMEDIATE SUPPORT</p><h2>Emergency services</h2></div><p>Tap a service to call. In a life-threatening emergency, call your local emergency number first.</p></div>
+      <div class="service-grid">
+        <a class="service-card ambulance" href="tel:112"><span class="service-icon">🚑</span><div><h3>Ambulance</h3><p>Medical emergency</p></div><span class="call">CALL <b>→</b></span></a>
+        <a class="service-card police" href="tel:112"><span class="service-icon">🚓</span><div><h3>Police</h3><p>Report danger</p></div><span class="call">CALL <b>→</b></span></a>
+        <a class="service-card fire" href="tel:112"><span class="service-icon">🚒</span><div><h3>Fire service</h3><p>Fire or rescue</p></div><span class="call">CALL <b>→</b></span></a>
+        <button class="service-card hospital" id="findHospitals"><span class="service-icon">🏥</span><div><h3>Hospitals</h3><p>Find care nearby</p></div><span class="call">FIND <b>→</b></span></button>
+      </div>
+    </section>
+
+    <section class="location-panel section" id="location">
+      <div class="location-copy"><p class="eyebrow">YOUR SAFETY PIN</p><h2>Where am I?</h2><p>Detect your current coordinates, then share a map link with your emergency contacts.</p><button id="detectLocation" class="secondary-button">📍 Detect my location</button></div>
+      <div class="coordinates" id="coordinates" aria-live="polite"><div class="coordinates-top"><span class="pin">⌖</span><div><small>LOCATION STATUS</small><strong id="locationStatus">Not detected yet</strong></div></div><div class="coordinate-values"><span>Latitude <b id="latitude">—</b></span><span>Longitude <b id="longitude">—</b></span></div><button id="shareLocation" class="text-button" disabled>Share location <span>↗</span></button></div>
+    </section>
+
+    <section class="section" id="first-aid">
+      <div class="section-heading"><div><p class="eyebrow">STAY CALM. ACT FAST.</p><h2>First-aid essentials</h2></div><button class="link-button" data-aid="emergency">View emergency guide →</button></div>
+      <div class="aid-grid">
+        <button class="aid-card" data-aid="bleeding"><span>🩹</span><h3>Severe bleeding</h3><p>Apply firm, direct pressure and get emergency help.</p><b>Read steps →</b></button>
+        <button class="aid-card" data-aid="burn"><span>♨️</span><h3>Burns</h3><p>Cool the burn safely with clean running water.</p><b>Read steps →</b></button>
+        <button class="aid-card" data-aid="unconscious"><span>♥</span><h3>Unconscious person</h3><p>Check their response and breathing immediately.</p><b>Read steps →</b></button>
+      </div>
+    </section>
+
+    <section class="section contacts-section" id="contacts">
+      <div class="section-heading"><div><p class="eyebrow">YOUR PEOPLE</p><h2>Emergency contacts</h2></div><p>Save trusted contacts on this device. ResQNow can prepare a message when SOS is activated.</p></div>
+      <div class="contacts-layout"><div id="contactList" class="contact-list"></div><form id="contactForm" class="contact-form"><h3>Add a contact</h3><label>Name<input id="contactName" required maxlength="40" placeholder="e.g. Priya Sharma" /></label><label>Phone number<input id="contactPhone" required type="tel" maxlength="22" placeholder="e.g. +91 98765 43210" /></label><button class="secondary-button" type="submit">+ Save contact</button></form></div>
+    </section>
+
+    <section class="prepare-section"><div><p class="eyebrow">BEFORE AN EMERGENCY</p><h2>Two minutes of preparation can make a difference.</h2></div><div class="prep-list"><p><span>01</span> Add two trusted emergency contacts</p><p><span>02</span> Keep your phone charged when travelling</p><p><span>03</span> Learn the nearest safe place or hospital</p></div></section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">+</span><span>ResQ<span>Now</span></span></a><p>For immediate danger, contact your local emergency services.</p><span>Made for safer moments.</span></footer>
+
+  <div class="modal-backdrop" id="sosModal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="sosTitle"><button class="close-modal" aria-label="Close">×</button><span class="modal-icon">🚨</span><p class="eyebrow">CONFIRM EMERGENCY ALERT</p><h2 id="sosTitle">Do you need help now?</h2><p>We’ll detect your location and prepare an alert for your saved contacts. This demo does not send SMS messages.</p><div class="modal-actions"><button class="ghost-button close-action">Cancel</button><button id="confirmSos" class="danger-button">Yes, activate SOS</button></div></section></div>
+  <div class="modal-backdrop" id="aidModal" aria-hidden="true"><section class="modal aid-modal" role="dialog" aria-modal="true"><button class="close-modal" aria-label="Close">×</button><div id="aidContent"></div></section></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
